@@ -70,12 +70,18 @@ export const buildPlanPdfDefinition = (plan: LearningPlan, assets: PdfBrandAsset
   },
   background: pageDecoration,
   header: () => ({
-    columns: [
-      { image: 'trustMark', width: 36, margin: [54, 21, 9, 0] },
+    stack: [
+      { canvas: Array.from({ length: 16 }, (_, index) => latticeLine(index * 38)).flat(), absolutePosition: { x: 0, y: 0 } },
       {
-        stack: [
-          { text: 'TRUST EDUCATION', style: 'brandName', margin: [0, 25, 0, 1] },
-          { text: 'ПЕРСОНАЛЬНЫЙ УЧЕБНЫЙ МАРШРУТ', style: 'brandLabel' },
+        columns: [
+          {
+            width: '*',
+            stack: [
+              { text: 'TRUST EDUCATION', style: 'brandName', margin: [54, 25, 0, 1] },
+              { text: 'ПЕРСОНАЛЬНЫЙ УЧЕБНЫЙ МАРШРУТ', style: 'brandLabel', margin: [54, 0, 0, 0] },
+            ],
+          },
+          { width: 54, image: 'trustMark', fit: [32, 32], margin: [0, 14, 54, 0] },
         ],
       },
     ],
@@ -92,17 +98,26 @@ export const buildPlanPdfDefinition = (plan: LearningPlan, assets: PdfBrandAsset
     {
       table: {
         widths: ['*'],
-        body: [[{ stack: [{ text: 'Ваша цель', style: 'goalLabel' }, { text: plan.objective, style: 'goalText' }], fillColor: '#c92332', margin: [18, 14, 18, 15] }]],
+        body: [[{ text: [{ text: 'Ваша цель\n', style: 'goalLabel' }, { text: plan.objective, style: 'goalText' }], margin: [18, 14, 18, 15] }]],
       },
-      layout: 'noBorders',
+      layout: {
+        hLineWidth: () => 1,
+        vLineWidth: () => 1,
+        hLineColor: () => '#c92332',
+        vLineColor: () => '#c92332',
+      },
       margin: [0, 0, 0, 14],
     },
     {
       table: {
-        widths: [5, '*'],
-        body: [[{ text: '', fillColor: '#d93643' }, { text: plan.encouragement, style: 'encouragement', fillColor: '#fff3f2', margin: [14, 10, 12, 10] }]],
+        widths: ['*'],
+        body: [[{ text: plan.encouragement, style: 'encouragement', margin: [14, 10, 12, 10] }]],
       },
-      layout: 'noBorders',
+      layout: {
+        hLineWidth: () => 0,
+        vLineWidth: (index: number) => (index === 0 ? 4 : 0),
+        vLineColor: () => '#d93643',
+      },
       margin: [0, 0, 0, 22],
     },
     { text: 'Ваш путь к результату', style: 'sectionTitle', margin: [0, 0, 0, 10] },
@@ -110,7 +125,7 @@ export const buildPlanPdfDefinition = (plan: LearningPlan, assets: PdfBrandAsset
     {
       table: {
         widths: ['*'],
-        body: [[{ text: plan.closing, style: 'closing', fillColor: '#fff8f7', margin: [16, 12, 16, 12] }]],
+        body: [[{ text: plan.closing, style: 'closing', margin: [16, 12, 16, 12] }]],
       },
       layout: {
         hLineWidth: () => 1,
@@ -126,8 +141,8 @@ export const buildPlanPdfDefinition = (plan: LearningPlan, assets: PdfBrandAsset
     brandLabel: { color: '#bf2733', bold: true, fontSize: 6.5, characterSpacing: 0.7 },
     title: { color: '#242128', bold: true, fontSize: 27, lineHeight: 1.04, margin: [0, 0, 0, 8] },
     eyebrow: { color: '#bf2733', bold: true, fontSize: 9, characterSpacing: 0.25 },
-    goalLabel: { color: '#ffe9e8', bold: true, fontSize: 10, margin: [0, 0, 0, 5] },
-    goalText: { color: '#ffffff', bold: true, fontSize: 15, lineHeight: 1.2 },
+    goalLabel: { color: '#bf2733', bold: true, fontSize: 10, margin: [0, 0, 0, 5] },
+    goalText: { color: '#242128', bold: true, fontSize: 15, lineHeight: 1.2 },
     encouragement: { color: '#4e4245', fontSize: 10.5, lineHeight: 1.28 },
     sectionTitle: { color: '#242128', bold: true, fontSize: 16 },
     milestoneNumber: { color: '#c92332', bold: true, fontSize: 24, alignment: 'center' },

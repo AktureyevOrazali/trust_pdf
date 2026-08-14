@@ -23,6 +23,13 @@ test('puts all milestone outcomes into the PDF definition', () => {
   expect(output).toContain('Диалог');
   expect(output).toContain('HSK 3');
   expect(output).toContain('HSK 4');
+  expect(output).not.toContain('"fillColor"');
   expect(definition.pageSize).toBe('A4');
   expect(definition.background).toBeDefined();
+
+  const goalBlock = definition.content[2] as { layout: { vLineColor: () => string } };
+  expect(goalBlock.layout.vLineColor()).toBe('#c92332');
+
+  const header = definition.header(1, 1) as { stack: Array<{ canvas?: unknown[] }> };
+  expect(header.stack[0].canvas).toHaveLength(64);
 });
