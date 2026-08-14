@@ -14,10 +14,15 @@ const plan: LearningPlan = {
 };
 
 test('puts all milestone outcomes into the PDF definition', () => {
-  const definition = buildPlanPdfDefinition(plan);
+  const definition = buildPlanPdfDefinition(plan, { logo: 'data:image/png;base64,logo' });
   const output = JSON.stringify(definition);
 
+  expect(output).toContain('data:image/png;base64,logo');
+  expect(output).toContain('Ваша цель');
+  expect(output).toContain('Этап 1');
   expect(output).toContain('Диалог');
   expect(output).toContain('HSK 3');
   expect(output).toContain('HSK 4');
+  expect(definition.pageSize).toBe('A4');
+  expect(definition.background).toBeDefined();
 });

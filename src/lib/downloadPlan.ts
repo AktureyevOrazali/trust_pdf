@@ -16,6 +16,8 @@ type VfsModule = {
   pdfMake?: { vfs?: unknown };
 };
 
+const trustEducationMarkUrl = new URL('../assets/trust-education-mark.png', import.meta.url).href;
+
 const isVfs = (value: unknown): value is Record<string, string> =>
   typeof value === 'object' && value !== null && Object.values(value).every((font) => typeof font === 'string');
 
@@ -54,9 +56,10 @@ export const loadPdfImage = async (url: string): Promise<string> => {
 };
 
 export const downloadPlan = async (plan: LearningPlan) => {
-  const [pdfMakeModule, fontsModule] = await Promise.all([
+  const [pdfMakeModule, fontsModule, logo] = await Promise.all([
     import('pdfmake/build/pdfmake'),
     import('pdfmake/build/vfs_fonts'),
+    loadPdfImage(trustEducationMarkUrl),
   ]);
   const pdfMake = (pdfMakeModule.default ?? pdfMakeModule) as unknown as PdfMake;
   const vfs = extractVfs(fontsModule);
@@ -74,5 +77,5 @@ export const downloadPlan = async (plan: LearningPlan) => {
     .toLowerCase()
     .replace(/[^а-яёa-z0-9]+/gi, '-')
     .replace(/^-|-$/g, '');
-  pdfMake.createPdf(buildPlanPdfDefinition(plan)).download(`${name || 'plan-obucheniya'}.pdf`);
+  pdfMake.createPdf(buildPlanPdfDefinition(plan, { logo })).download(`${name || 'plan-obucheniya'}.pdf`);
 };
