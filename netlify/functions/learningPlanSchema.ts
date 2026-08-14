@@ -27,15 +27,15 @@ export const normalizeLearningPlan = (value: unknown): LearningPlan => {
   }
 
   const plan = value as Record<string, unknown>;
-  if (!Array.isArray(plan.milestones) || plan.milestones.length !== 3) {
-    throw new Error('План должен содержать три этапа.');
+  if (!Array.isArray(plan.milestones) || plan.milestones.length === 0) {
+    throw new Error('План должен содержать хотя бы один этап.');
   }
 
   return {
     title: requireText(plan.title, 'Укажите заголовок плана.'),
     objective: requireText(plan.objective, 'Укажите цель обучения.'),
     encouragement: requireText(plan.encouragement, 'Укажите поддерживающий текст.'),
-    milestones: plan.milestones.map(normalizeMilestone) as LearningPlan['milestones'],
+    milestones: plan.milestones.map(normalizeMilestone),
     closing: requireText(plan.closing, 'Укажите заключительный текст.')
   };
 };

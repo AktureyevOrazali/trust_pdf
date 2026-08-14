@@ -32,4 +32,6 @@ test('builds a branded A4 page that keeps the learner plan readable over the art
   expect(output).toContain(plan.objective);
   expect(output).toContain(plan.encouragement);
   expect(output).toContain(plan.closing);
+  expect(output).toContain('"canvas"');
+  expect(output).toContain('"unbreakable":true');
 });

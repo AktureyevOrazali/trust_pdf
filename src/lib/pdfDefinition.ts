@@ -1,5 +1,5 @@
 import pdfBackground from '../assets/trust-education-pdf-background-clean.png?inline';
-import trustEducationMark from '../assets/trust-education-mark.png?inline';
+import trustEducationWordmark from '../assets/trust-education-wordmark.png?inline';
 import type { LearningPlan } from '../types/learningPlan';
 
 const pageWidth = 595.28;
@@ -8,7 +8,7 @@ const pageHeight = 841.89;
 const milestoneCard = (index: number, milestone: LearningPlan['milestones'][number]) => ({
   columns: [
     {
-      text: `0${index + 1}`,
+      text: String(index + 1).padStart(2, '0'),
       style: 'milestoneNumber',
       width: 34
     },
@@ -24,9 +24,30 @@ const milestoneCard = (index: number, milestone: LearningPlan['milestones'][numb
   style: 'milestoneCard'
 });
 
+const closingBlock = (closing: string) => ({
+  table: {
+    widths: ['*'],
+    body: [[{
+      text: closing,
+      style: 'closing',
+      border: [true, false, false, false]
+    }]]
+  },
+  layout: {
+    hLineWidth: () => 0,
+    vLineWidth: (columnIndex: number) => columnIndex === 0 ? 2 : 0,
+    vLineColor: () => '#C71F25',
+    paddingLeft: () => 14,
+    paddingRight: () => 0,
+    paddingTop: () => 7,
+    paddingBottom: () => 0
+  },
+  margin: [0, 18, 0, 0]
+});
+
 export const buildPlanPdfDefinition = (plan: LearningPlan) => ({
   pageSize: 'A4',
-  pageMargins: [52, 112, 52, 108],
+  pageMargins: [52, 195, 52, 108],
   background: {
     image: pdfBackground,
     width: pageWidth,
@@ -34,18 +55,11 @@ export const buildPlanPdfDefinition = (plan: LearningPlan) => ({
   },
   content: [
     {
-      columns: [
-        { image: trustEducationMark, width: 42, margin: [0, 0, 10, 0] },
-        {
-          stack: [
-            { text: 'TRUST EDUCATION', style: 'brand' },
-            { text: 'Ваш персональный маршрут', style: 'brandCaption' }
-          ],
-          width: '*'
-        }
-      ],
-      margin: [0, 0, 0, 22]
+      canvas: [{ type: 'rect', x: 0, y: 0, w: 90, h: 90, color: '#FFFFFF' }],
+      absolutePosition: { x: 45, y: 102 }
     },
+    { image: trustEducationWordmark, width: 78, absolutePosition: { x: 51, y: 108 } },
+    { text: ' ', fontSize: 1, margin: [0, 0, 0, 0] },
     { text: plan.title, style: 'title' },
     {
       table: {
@@ -70,32 +84,18 @@ export const buildPlanPdfDefinition = (plan: LearningPlan) => ({
       },
       margin: [0, 0, 0, 18]
     },
-    { text: 'ТРИ ШАГА К РЕЗУЛЬТАТУ', style: 'sectionLabel' },
-    ...plan.milestones.map((milestone, index) => milestoneCard(index, milestone)),
+    { text: 'ШАГИ К ВАШЕМУ РЕЗУЛЬТАТУ', style: 'sectionLabel' },
+    ...plan.milestones.slice(0, -1).map((milestone, index) => milestoneCard(index, milestone)),
     {
-      table: {
-        widths: ['*'],
-        body: [[{
-          text: plan.closing,
-          style: 'closing',
-          border: [true, false, false, false]
-        }]]
-      },
-      layout: {
-        hLineWidth: () => 0,
-        vLineWidth: (columnIndex: number) => columnIndex === 0 ? 2 : 0,
-        vLineColor: () => '#C71F25',
-        paddingLeft: () => 14,
-        paddingRight: () => 0,
-        paddingTop: () => 7,
-        paddingBottom: () => 0
-      },
-      margin: [0, 18, 0, 0]
+      stack: [
+        milestoneCard(plan.milestones.length - 1, plan.milestones[plan.milestones.length - 1]),
+        closingBlock(plan.closing)
+      ],
+      unbreakable: true,
+      margin: plan.milestones.length > 3 ? [0, 62, 0, 0] : [0, 0, 0, 0]
     }
   ],
   styles: {
-    brand: { color: '#9D1820', bold: true, fontSize: 13, characterSpacing: 0.8, margin: [0, 5, 0, 2] },
-    brandCaption: { color: '#6B5C54', fontSize: 8 },
     title: { color: '#2E2020', bold: true, fontSize: 24, lineHeight: 1.08, margin: [0, 0, 0, 20] },
     sectionLabel: { color: '#A1171D', bold: true, fontSize: 9, characterSpacing: 1.1, margin: [0, 0, 0, 7] },
     objective: { color: '#2E2020', bold: true, fontSize: 15, lineHeight: 1.22, margin: [0, 0, 0, 6] },
