@@ -29,6 +29,30 @@ export const extractVfs = (module: unknown): Record<string, string> | undefined 
   return undefined;
 };
 
+export const loadPdfImage = async (url: string): Promise<string> => {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error('Не удалось загрузить изображение для PDF.');
+  }
+
+  const blob = await response.blob();
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result);
+        return;
+      }
+
+      reject(new Error('Не удалось подготовить изображение для PDF.'));
+    };
+    reader.onerror = () => reject(reader.error ?? new Error('Не удалось подготовить изображение для PDF.'));
+    reader.readAsDataURL(blob);
+  });
+};
+
 export const downloadPlan = async (plan: LearningPlan) => {
   const [pdfMakeModule, fontsModule] = await Promise.all([
     import('pdfmake/build/pdfmake'),
