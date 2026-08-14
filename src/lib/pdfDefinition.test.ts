@@ -1,0 +1,23 @@
+import { buildPlanPdfDefinition } from './pdfDefinition';
+import type { LearningPlan } from '../types/learningPlan';
+
+const plan: LearningPlan = {
+  title: 'Путь Алины к HSK 4',
+  objective: 'Подготовиться к учёбе в Китае',
+  encouragement: 'Цель достижима при регулярной практике.',
+  milestones: [
+    { timeframe: '2 месяца', outcome: 'Диалог', focus: 'Речь' },
+    { timeframe: '6 месяцев', outcome: 'HSK 3', focus: 'Грамматика' },
+    { timeframe: '12 месяцев', outcome: 'HSK 4', focus: 'Подготовка' }
+  ],
+  closing: 'Trust Education рядом.'
+};
+
+test('puts all milestone outcomes into the PDF definition', () => {
+  const definition = buildPlanPdfDefinition(plan);
+  const output = JSON.stringify(definition);
+
+  expect(output).toContain('Диалог');
+  expect(output).toContain('HSK 3');
+  expect(output).toContain('HSK 4');
+});
