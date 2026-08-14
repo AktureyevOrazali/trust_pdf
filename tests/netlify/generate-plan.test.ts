@@ -8,6 +8,13 @@ describe('generate-plan handler', () => {
     expect(SYSTEM_PROMPT).toContain('43 неделя');
   });
 
+  it('requires concise personal plan copy based on trial data', () => {
+    expect(SYSTEM_PROMPT).toContain('имени, возрасту, цели и заметкам пробного урока');
+    expect(SYSTEM_PROMPT).toContain('ровно одно короткое предложение');
+    expect(SYSTEM_PROMPT).toContain('не более трёх конкретных практик');
+    expect(SYSTEM_PROMPT).toContain('только на «Вы»');
+  });
+
   it('returns a configuration error when the DeepSeek key is missing', async () => {
     const previousKey = process.env.DEEPSEEK_API_KEY;
     delete process.env.DEEPSEEK_API_KEY;
