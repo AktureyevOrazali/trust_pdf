@@ -14,6 +14,9 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
+  "overrides": {
+    "ansi-regex": "6.2.2"
+  },
   "devDependencies": {
     "@netlify/functions": "^4.2.4",
     "@testing-library/jest-dom": "^6.6.4",
