@@ -1,4 +1,5 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { autoResizeTextarea } from '../lib/autoResizeTextarea';
 import { downloadPlan } from '../lib/downloadPlan';
 import { validatePlanRequest, type PlanRequestErrors } from '../lib/validation';
 import { generatePlan } from '../services/planApi';
@@ -23,6 +24,17 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
+  const modalRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      modalRef.current?.querySelectorAll('textarea').forEach(autoResizeTextarea);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [isOpen, plan]);
 
   if (!isOpen) {
     return null;
@@ -88,6 +100,7 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
     <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
       <section
         className="plan-modal"
+        ref={modalRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="plan-modal-title"
@@ -145,6 +158,7 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
               <textarea
                 value={request.interviewText}
                 onChange={(event) => updateRequest('interviewText', event.target.value)}
+                onInput={(event) => autoResizeTextarea(event.currentTarget)}
                 placeholder="Что уже умеет ученик, к чему стремится, что важно учесть в занятиях..."
                 rows={7}
                 aria-invalid={Boolean(errors.interviewText)}
@@ -169,11 +183,11 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
             </label>
             <label>
               Главная цель
-              <textarea value={plan.objective} onChange={(event) => updatePlan('objective', event.target.value)} rows={3} />
+              <textarea value={plan.objective} onChange={(event) => updatePlan('objective', event.target.value)} onInput={(event) => autoResizeTextarea(event.currentTarget)} rows={3} />
             </label>
             <label>
               Поддерживающий текст
-              <textarea value={plan.encouragement} onChange={(event) => updatePlan('encouragement', event.target.value)} rows={3} />
+              <textarea value={plan.encouragement} onChange={(event) => updatePlan('encouragement', event.target.value)} onInput={(event) => autoResizeTextarea(event.currentTarget)} rows={3} />
             </label>
 
             <div className="milestones" aria-label="Этапы обучения">
@@ -187,11 +201,11 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
                   </label>
                   <label>
                     Результат
-                    <textarea value={milestone.outcome} onChange={(event) => updateMilestone(index, 'outcome', event.target.value)} rows={2} />
+                    <textarea value={milestone.outcome} onChange={(event) => updateMilestone(index, 'outcome', event.target.value)} onInput={(event) => autoResizeTextarea(event.currentTarget)} rows={2} />
                   </label>
                   <label>
                     В фокусе
-                    <textarea value={milestone.focus} onChange={(event) => updateMilestone(index, 'focus', event.target.value)} rows={2} />
+                    <textarea value={milestone.focus} onChange={(event) => updateMilestone(index, 'focus', event.target.value)} onInput={(event) => autoResizeTextarea(event.currentTarget)} rows={2} />
                   </label>
                 </fieldset>
               ))}
@@ -199,7 +213,7 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
 
             <label>
               Завершение
-              <textarea value={plan.closing} onChange={(event) => updatePlan('closing', event.target.value)} rows={3} />
+              <textarea value={plan.closing} onChange={(event) => updatePlan('closing', event.target.value)} onInput={(event) => autoResizeTextarea(event.currentTarget)} rows={3} />
             </label>
             {error && <p className="form-message" role="alert">{error}</p>}
             <button className="button button--primary button--wide" type="button" onClick={handleDownload} disabled={isDownloading}>

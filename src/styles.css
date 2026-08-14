@@ -9,6 +9,16 @@
 
 * { box-sizing: border-box; }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cb3b48 #f8e9ea;
+}
+
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: #f8e9ea; }
+*::-webkit-scrollbar-thumb { background: #d06a73; border: 2px solid #f8e9ea; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #c92838; }
+
 body { margin: 0; min-width: 320px; }
 
 button, input, textarea { font: inherit; }
@@ -169,7 +179,7 @@ input, textarea {
   transition: border-color .16s ease, box-shadow .16s ease;
 }
 
-textarea { resize: vertical; min-height: 76px; }
+textarea { min-height: 76px; overflow-y: hidden; resize: vertical; }
 input::placeholder, textarea::placeholder { color: #aa9da0; }
 input:focus, textarea:focus { border-color: #c92838; box-shadow: 0 0 0 4px rgba(201, 40, 56, .12); }
 input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: #d62f3f; }
