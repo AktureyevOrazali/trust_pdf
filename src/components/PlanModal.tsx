@@ -110,6 +110,7 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
           ×
         </button>
 
+        <div className="plan-modal__scroll">
         {!plan ? (
           <form className="plan-form" onSubmit={handleSubmit} noValidate>
             <span className="eyebrow">Персональный маршрут</span>
@@ -221,6 +222,7 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
             </button>
           </div>
         )}
+        </div>
       </section>
     </div>
   );
