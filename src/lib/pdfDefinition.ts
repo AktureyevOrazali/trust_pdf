@@ -1,5 +1,5 @@
 import pdfBackground from '../assets/trust-education-pdf-background-clean.png?inline';
-import trustEducationWordmark from '../assets/trust-education-wordmark.png?inline';
+import trustEducationMark from '../assets/trust-education-mark.png?inline';
 import type { LearningPlan } from '../types/learningPlan';
 
 const pageWidth = 595.28;
@@ -55,11 +55,10 @@ export const buildPlanPdfDefinition = (plan: LearningPlan) => ({
   },
   content: [
     {
-      canvas: [{ type: 'rect', x: 0, y: 0, w: 90, h: 90, color: '#FFFFFF' }],
-      absolutePosition: { x: 45, y: 102 }
+      image: trustEducationMark,
+      width: 50,
+      absolutePosition: { x: 272.64, y: 112 }
     },
-    { image: trustEducationWordmark, width: 78, absolutePosition: { x: 51, y: 108 } },
-    { text: ' ', fontSize: 1, margin: [0, 0, 0, 0] },
     { text: plan.title, style: 'title' },
     {
       table: {
