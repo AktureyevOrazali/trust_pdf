@@ -21,3 +21,15 @@ test('puts all milestone outcomes into the PDF definition', () => {
   expect(output).toContain('HSK 3');
   expect(output).toContain('HSK 4');
 });
+
+test('builds a branded A4 page that keeps the learner plan readable over the artwork', () => {
+  const definition = buildPlanPdfDefinition(plan);
+  const output = JSON.stringify(definition);
+
+  expect(definition.pageSize).toBe('A4');
+  expect(output).toContain('data:image/png;base64,');
+  expect((output.match(/data:image\/png;base64,/g) ?? [])).toHaveLength(2);
+  expect(output).toContain(plan.objective);
+  expect(output).toContain(plan.encouragement);
+  expect(output).toContain(plan.closing);
+});
