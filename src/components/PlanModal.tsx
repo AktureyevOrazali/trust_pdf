@@ -11,6 +11,7 @@ type PlanModalProps = {
 
 const emptyRequest: PlanRequest = {
   studentName: '',
+  age: '',
   goal: '',
   interviewText: '',
 };
@@ -113,6 +114,21 @@ export const PlanModal = ({ isOpen, onClose }: PlanModalProps) => {
                 aria-invalid={Boolean(errors.studentName)}
               />
               {errors.studentName && <span className="field-error">{errors.studentName}</span>}
+            </label>
+
+            <label>
+              Возраст ученика
+              <input
+                type="number"
+                min="3"
+                max="100"
+                inputMode="numeric"
+                value={request.age}
+                onChange={(event) => updateRequest('age', event.target.value)}
+                placeholder="Например, 22"
+                aria-invalid={Boolean(errors.age)}
+              />
+              {errors.age && <span className="field-error">{errors.age}</span>}
             </label>
 
             <label>

@@ -20,8 +20,9 @@ export const handler: Handler = async (event) => {
 
   try {
     const request = JSON.parse(event.body ?? '{}') as Record<string, unknown>;
-    if (typeof request.studentName !== 'string' || !request.studentName.trim() || typeof request.interviewText !== 'string' || request.interviewText.trim().length < 20) {
-      return json(400, { error: 'Добавьте имя ученика и подробный текст собеседования.' });
+    const age = typeof request.age === 'string' ? Number(request.age) : Number.NaN;
+    if (typeof request.studentName !== 'string' || !request.studentName.trim() || !Number.isInteger(age) || age < 3 || age > 100 || typeof request.interviewText !== 'string' || request.interviewText.trim().length < 20) {
+      return json(400, { error: 'Добавьте имя, возраст ученика и подробный текст собеседования.' });
     }
 
     const completion = await fetch('https://api.deepseek.com/chat/completions', {
@@ -42,6 +43,7 @@ export const handler: Handler = async (event) => {
             role: 'user',
             content: JSON.stringify({
               studentName: request.studentName.trim(),
+              age,
               goal: typeof request.goal === 'string' ? request.goal.trim() : '',
               interviewText: request.interviewText.trim()
             })

@@ -14,6 +14,7 @@ export type LearningPlan = {
 
 export type PlanRequest = {
   studentName: string;
+  age: string;
   goal: string;
   interviewText: string;
 };
