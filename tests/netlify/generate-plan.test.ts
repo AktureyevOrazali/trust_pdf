@@ -1,6 +1,13 @@
-import { handler } from '../../netlify/functions/generate-plan';
+import { handler, SYSTEM_PROMPT } from '../../netlify/functions/generate-plan';
 
 describe('generate-plan handler', () => {
+  it('requires a formal learner address and the full curriculum', () => {
+    expect(SYSTEM_PROMPT).toContain('только на «Вы»');
+    expect(SYSTEM_PROMPT).toContain('Не используй «ты», «тебе», «твой»');
+    expect(SYSTEM_PROMPT).toContain('1 неделя');
+    expect(SYSTEM_PROMPT).toContain('43 неделя');
+  });
+
   it('returns a configuration error when the DeepSeek key is missing', async () => {
     const previousKey = process.env.DEEPSEEK_API_KEY;
     delete process.env.DEEPSEEK_API_KEY;

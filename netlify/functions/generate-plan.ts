@@ -1,4 +1,5 @@
 import type { Handler } from '@netlify/functions';
+import { CURRICULUM_REFERENCE } from './curriculum';
 import { normalizeLearningPlan } from './learningPlanSchema';
 
 const json = (statusCode: number, payload: Record<string, unknown>) => ({
@@ -8,6 +9,12 @@ const json = (statusCode: number, payload: Record<string, unknown>) => ({
 });
 
 const systemPrompt = `Ты методист Trust Education. По заметкам пробного урока составь персональный, реалистичный план изучения китайского языка. Отвечай только JSON без markdown. Используй структуру: title, objective, encouragement, milestones (ровно 3 объекта с timeframe, outcome, focus), closing. Пиши на русском, бережно и конкретно. Не упоминай цену, оплату или слово «клиент».`;
+
+export const SYSTEM_PROMPT = `${CURRICULUM_REFERENCE}
+
+${systemPrompt}
+
+Обращайтесь к ученику только на «Вы». Не используй «ты», «тебе», «твой» и неформальные повелительные формы. Формулируй цели, результаты и завершение с уважительным обращением на «Вы». Соотноси все три этапа с последовательностью полной учебной программы: новые юниты, закрепление, фонетика, диктанты, аудирование, чтение, тесты и работа над ошибками. Не обещай результаты или сроки, которые не соответствуют программе.`;
 
 export const handler: Handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -38,7 +45,7 @@ export const handler: Handler = async (event) => {
         max_tokens: 1600,
         response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: systemPrompt },
+          { role: 'system', content: SYSTEM_PROMPT },
           {
             role: 'user',
             content: JSON.stringify({
