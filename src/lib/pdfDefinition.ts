@@ -1,9 +1,13 @@
-import pdfBackground from '../assets/trust-education-pdf-background-clean.png?inline';
-import trustEducationMark from '../assets/trust-education-mark.png?inline';
 import type { LearningPlan } from '../types/learningPlan';
 
 const pageWidth = 595.28;
 const pageHeight = 841.89;
+
+export type PdfBrandAssets = {
+  background: string;
+  mark: string;
+  wordmark: string;
+};
 
 const milestoneCard = (index: number, milestone: LearningPlan['milestones'][number]) => ({
   columns: [
@@ -45,20 +49,32 @@ const closingBlock = (closing: string) => ({
   margin: [0, 18, 0, 0]
 });
 
-export const buildPlanPdfDefinition = (plan: LearningPlan) => ({
+export const buildPlanPdfDefinition = (plan: LearningPlan, assets: PdfBrandAssets) => ({
   pageSize: 'A4',
-  pageMargins: [52, 195, 52, 108],
-  background: {
-    image: pdfBackground,
-    width: pageWidth,
-    height: pageHeight
+  pageMargins: [56, 150, 56, 112],
+  images: {
+    trustBackground: assets.background,
+    trustMark: assets.mark,
+    trustWordmark: assets.wordmark,
   },
+  background: () => ({ image: 'trustBackground', width: pageWidth, height: pageHeight }),
+  header: () => ({
+    columns: [
+      { width: '*', text: '' },
+      { image: 'trustMark', width: 46, margin: [0, 42, 10, 0] },
+      { image: 'trustWordmark', width: 132, margin: [0, 51, 0, 0] },
+      { width: '*', text: '' },
+    ],
+  }),
+  footer: (currentPage: number, pageCount: number) => ({
+    text: `${currentPage} / ${pageCount}`,
+    alignment: 'right',
+    color: '#FFFFFF',
+    bold: true,
+    fontSize: 8,
+    margin: [0, 30, 52, 0],
+  }),
   content: [
-    {
-      image: trustEducationMark,
-      width: 50,
-      absolutePosition: { x: 272.64, y: 112 }
-    },
     { text: plan.title, style: 'title' },
     {
       table: {
