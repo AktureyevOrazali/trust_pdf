@@ -8,6 +8,15 @@ describe('generate-plan handler', () => {
     expect(SYSTEM_PROMPT).toContain('43 неделя');
   });
 
+  it('requires a variable-length plan grounded in every learner input', () => {
+    expect(SYSTEM_PROMPT).toContain('от 3 до 6 этапов');
+    expect(SYSTEM_PROMPT).toContain('имени, возраста, цели и заметок пробного урока');
+    expect(SYSTEM_PROMPT).toContain('сильную сторону');
+    expect(SYSTEM_PROMPT).toContain('важную трудность');
+    expect(SYSTEM_PROMPT).toContain('только на «Вы»');
+    expect(SYSTEM_PROMPT).not.toContain('все три этапа');
+  });
+
   it('returns a configuration error when the DeepSeek key is missing', async () => {
     const previousKey = process.env.DEEPSEEK_API_KEY;
     delete process.env.DEEPSEEK_API_KEY;
