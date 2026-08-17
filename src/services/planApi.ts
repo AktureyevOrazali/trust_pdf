@@ -12,10 +12,19 @@ export const generatePlan = async (request: PlanRequest): Promise<LearningPlan> 
     body: JSON.stringify(request),
   });
 
-  const payload = (await response.json()) as ApiPayload;
+  const responseBody = await response.text();
+  let payload: ApiPayload = {};
+
+  if (responseBody) {
+    try {
+      payload = JSON.parse(responseBody) as ApiPayload;
+    } catch {
+      throw new Error('Не удалось подключиться к сервису генерации. Попробуйте ещё раз.');
+    }
+  }
 
   if (!response.ok) {
-    throw new Error(payload.error ?? 'Не удалось подготовить план. Попробуйте ещё раз.');
+    throw new Error(payload.error ?? 'Не удалось подключиться к сервису генерации. Попробуйте ещё раз.');
   }
 
   if (!isLearningPlan(payload.plan)) {

@@ -8,7 +8,7 @@ export type LearningPlan = {
   title: string;
   objective: string;
   encouragement: string;
-  milestones: [Milestone, Milestone, Milestone];
+  milestones: Milestone[];
   closing: string;
 };
 
@@ -46,7 +46,7 @@ export const isLearningPlan = (value: unknown): value is LearningPlan => {
     isNonEmptyString(plan.objective) &&
     isNonEmptyString(plan.encouragement) &&
     Array.isArray(plan.milestones) &&
-    plan.milestones.length === 3 &&
+    plan.milestones.length > 0 &&
     plan.milestones.every(isMilestone) &&
     isNonEmptyString(plan.closing)
   );

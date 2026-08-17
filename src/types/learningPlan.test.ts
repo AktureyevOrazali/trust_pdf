@@ -17,15 +17,20 @@ describe('isLearningPlan', () => {
     ).toBe(true);
   });
 
-  it('rejects a plan without three milestones', () => {
+  it('accepts a plan with more than three milestones', () => {
     expect(
       isLearningPlan({
         title: 'План',
         objective: 'Цель',
         encouragement: 'Текст',
-        milestones: [{ timeframe: '2 месяца', outcome: 'Диалог', focus: 'Речь' }],
+        milestones: [
+          { timeframe: '1 месяц', outcome: 'Диалог', focus: 'Речь' },
+          { timeframe: '2 месяца', outcome: 'Понимание', focus: 'Аудирование' },
+          { timeframe: '4 месяца', outcome: 'HSK 2', focus: 'Грамматика' },
+          { timeframe: '6 месяцев', outcome: 'Уверенность', focus: 'Практика' },
+        ],
         closing: 'Текст'
       })
-    ).toBe(false);
+    ).toBe(true);
   });
 });

@@ -14,22 +14,24 @@ const plan: LearningPlan = {
 };
 
 test('puts all milestone outcomes into the PDF definition', () => {
-  const definition = buildPlanPdfDefinition(plan, { logo: 'data:image/png;base64,logo' });
+  const definition = buildPlanPdfDefinition(plan);
   const output = JSON.stringify(definition);
 
-  expect(output).toContain('data:image/png;base64,logo');
-  expect(output).toContain('Ваша цель');
-  expect(output).toContain('Этап 1');
   expect(output).toContain('Диалог');
   expect(output).toContain('HSK 3');
   expect(output).toContain('HSK 4');
-  expect(output).not.toContain('"fillColor"');
+});
+
+test('builds a branded A4 page that keeps the learner plan readable over the artwork', () => {
+  const definition = buildPlanPdfDefinition(plan);
+  const output = JSON.stringify(definition);
+
   expect(definition.pageSize).toBe('A4');
-  expect(definition.background).toBeDefined();
-
-  const goalBlock = definition.content[2] as { layout: { vLineColor: () => string } };
-  expect(goalBlock.layout.vLineColor()).toBe('#c92332');
-
-  const header = definition.header(1, 1) as { stack: Array<{ canvas?: unknown[] }> };
-  expect(header.stack[0].canvas).toHaveLength(64);
+  expect(output).toContain('data:image/png;base64,');
+  expect((output.match(/data:image\/png;base64,/g) ?? [])).toHaveLength(2);
+  expect(output).toContain(plan.objective);
+  expect(output).toContain(plan.encouragement);
+  expect(output).toContain(plan.closing);
+  expect(output).not.toContain('"canvas"');
+  expect(output).toContain('"unbreakable":true');
 });
